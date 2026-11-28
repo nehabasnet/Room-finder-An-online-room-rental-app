@@ -1,7 +1,7 @@
 import re
 
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.forms import AuthenticationForm, SetPasswordForm
 from .models import User
 
 
@@ -73,3 +73,16 @@ class RegistrationForm(forms.ModelForm):
 
 class EmailLoginForm(AuthenticationForm):
     username = forms.EmailField(label='Email')
+
+class RoomFinderSetPasswordForm(SetPasswordForm):
+    """Same password rules as the registration form."""
+
+    def clean_new_password1(self):
+        password = self.cleaned_data.get('new_password1', '')
+        if len(password) < 8:
+            raise forms.ValidationError('Password must be at least 8 characters.')
+        if not re.search(r'[A-Z]', password):
+            raise forms.ValidationError('Password must contain at least one uppercase letter.')
+        if not re.search(r'[0-9]', password):
+            raise forms.ValidationError('Password must contain at least one number.')
+        return password
