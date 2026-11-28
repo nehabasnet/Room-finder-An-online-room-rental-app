@@ -19,6 +19,10 @@
     {% if submitted %}
       <div class="contact-success">Thanks for reaching out! We'll get back to you soon.</div>
     {% endif %}
+    
+    {% if error %}
+      <div class="contact-success" style="background:var(--color-brand-light); color:var(--color-brand-dark);">We couldn't send your message right now. Please try again later.</div>
+    {% endif %}
 
     <form method="post">
       {% csrf_token %}
@@ -37,10 +41,10 @@
         <label class="form-label">Subject</label>
         <select name="subject" style="width:100%; padding:10px 12px; border:1px solid var(--color-rule); border-radius:8px; font-size:14px;">
           <option value="">Select a topic...</option>
-          <option value="general">General Question</option>
-          <option value="landlord">Landlord Support</option>
-          <option value="report">Report a Listing</option>
-          <option value="partnership">Partnership</option>
+          <option value="general" {% if selected_subject == 'general' %}selected{% endif %}>General Question</option>
+          <option value="landlord" {% if selected_subject == 'landlord' %}selected{% endif %}>Landlord Support</option>
+          <option value="report" {% if selected_subject == 'report' %}selected{% endif %}>Report a Listing</option>
+          <option value="partnership" {% if selected_subject == 'partnership' %}selected{% endif %}>Partnership</option>
         </select>
       </div>
 
@@ -86,7 +90,7 @@
   </div>
 </div>
 
-<div class="faq-section">
+<div class="faq-section" id="faq">
   <div class="faq-inner">
     <div class="faq-header">
       <p class="contact-eyebrow">Before You Write</p>

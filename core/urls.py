@@ -12,6 +12,7 @@ urlpatterns = [
     path('about/', views.about, name='about'),
     path('blog/', views.blog, name='blog'),
     path('contact/', views.contact, name='contact'),
+    path('privacy/', views.privacy, name='privacy'),
     path('dashboard/', views.dashboard, name='dashboard'),
 
     path('dashboard/my-listings/add/', views.landlord_add_listing, name='landlord_add_listing'),

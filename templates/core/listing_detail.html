@@ -131,7 +131,8 @@
           {% endif %}
         </div>
       {% elif user.is_authenticated %}
-        <a href="#" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;">Contact Landlord</a>
+          <p class="reveal-note" style="text-align:center;">Contact details are shown to tenant accounts.</p>
+        
       {% else %}
         <a href="{% url 'accounts:login' %}" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;">Log In to Contact</a>
       {% endif %}

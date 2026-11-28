@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Privacy Policy — Room Finder{% endblock %}
+{% block content %}
+<div class="container" style="max-width:760px; padding:50px 20px 70px;">
+  <h1 style="font-size:32px; margin-bottom:6px;">Privacy Policy</h1>
+  <p style="color:var(--color-muted); font-size:13px; margin-bottom:28px;">Last updated: November 2026</p>
+
+  <h2 style="font-size:19px; margin:26px 0 8px;">What we collect</h2>
+  <p style="color:var(--color-ink-soft); line-height:1.7;">When you register we collect your name, email address, phone number and chosen role. Landlords also submit listing details, property photos and identity and ownership documents so we can verify them.</p>
+
+  <h2 style="font-size:19px; margin:26px 0 8px;">How we use it</h2>
+  <p style="color:var(--color-ink-soft); line-height:1.7;">We use your details to run your account, send verification codes, show verified listings, review reports and answer your messages. Landlord documents are used only for verification and are visible only to our administrators.</p>
+
+  <h2 style="font-size:19px; margin:26px 0 8px;">Phone numbers</h2>
+  <p style="color:var(--color-ink-soft); line-height:1.7;">A landlord's phone number is hidden by default and is shown only to logged-in tenants who choose to reveal it.</p>
+
+  <h2 style="font-size:19px; margin:26px 0 8px;">Cookies and sessions</h2>
+  <p style="color:var(--color-ink-soft); line-height:1.7;">We use a session cookie to keep you logged in and to remember which phone numbers you have revealed during your visit.</p>
+
+  <h2 style="font-size:19px; margin:26px 0 8px;">Advertising</h2>
+  <p style="color:var(--color-ink-soft); line-height:1.7;">RoomFinder may show advertisements. If we use a third-party ad network, it may use its own cookies to show relevant ads.</p>
+
+  <h2 style="font-size:19px; margin:26px 0 8px;">Sharing and your choices</h2>
+  <p style="color:var(--color-ink-soft); line-height:1.7;">We do not sell your personal data. You can ask us to correct or delete your account by contacting us through the <a href="{% url 'core:contact' %}" style="color:var(--color-brand);">contact page</a>.</p>
+</div>
+{% endblock %}

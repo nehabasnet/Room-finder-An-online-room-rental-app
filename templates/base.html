@@ -30,7 +30,7 @@
             <a href="{% url 'core:dashboard' %}">My Listings</a>
           {% endif %}
           {% if user.is_authenticated and user.role == 'admin' %}
-            <a href="#">Admin Panel</a>
+            <a href="{% url 'core:dashboard' %}">Admin Panel</a>
           {% endif %}
         </div>
 
@@ -109,15 +109,14 @@
         <a href="{% url 'core:about' %}">About Us</a>
         <a href="{% url 'core:blog' %}">Blog</a>
         <a href="{% url 'core:contact' %}">Contact</a>
-        <a href="#">Careers</a>
       </div>
 
       <div class="footer-col">
         <p class="footer-col-title">Support</p>
         <a href="{% url 'core:contact' %}">Contact</a>
-        <a href="#">Report Abuse</a>
-        <a href="#">FAQ</a>
-        <a href="#">Privacy Policy</a>
+        <a href="{% url 'core:contact' %}?subject=report">Report Abuse</a>
+        <a href="{% url 'core:contact' %}#faq">FAQ</a>
+        <a href="{% url 'core:privacy' %}">Privacy Policy</a>
       </div>
     </div>
 

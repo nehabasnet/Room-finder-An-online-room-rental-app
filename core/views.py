@@ -167,21 +167,33 @@ def blog(request):
 
 def contact(request):
     submitted = False
+    error = False
     if request.method == 'POST':
         full_name = request.POST.get('full_name')
         email = request.POST.get('email')
         subject = request.POST.get('subject')
         message = request.POST.get('message')
 
-        send_mail(
-            subject=f"[Contact Form] {subject or 'General'} — from {full_name}",
-            message=f"From: {full_name} ({email})\n\n{message}",
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[settings.CONTACT_RECEIVER_EMAIL],
-        )
-        submitted = True
+        try:
+            send_mail(
+                subject=f"[Contact Form] {subject or 'General'} — from {full_name}",
+                message=f"From: {full_name} ({email})\n\n{message}",
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[settings.CONTACT_RECEIVER_EMAIL],
+            )
+            submitted = True
+        except Exception:
+            error = True
 
-    return render(request, 'core/contact.html', {'submitted': submitted})
+    return render(request, 'core/contact.html', {
+        'submitted': submitted,
+        'error': error,
+        'selected_subject': request.GET.get('subject', ''),
+    })
+
+
+def privacy(request):
+    return render(request, 'core/privacy.html')
 
 # ----------------------------------------------------------------------
 # Landlord dashboard
