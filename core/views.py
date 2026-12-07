@@ -90,6 +90,22 @@ def home(request):
     }
     return render(request, 'core/home.html', context)
 
+FACILITY_LABELS = [
+    ('wifi', 'WiFi'),
+    ('car_parking', 'Car Parking'),
+    ('bike_parking', 'Bike Parking'),
+    ('attached_bathroom', 'Attached Bathroom'),
+    ('kitchen', 'Kitchen'),
+    ('drinking_water', 'Drinking Water'),
+    ('water_24_7', '24/7 Water Supply'),
+    ('balcony', 'Balcony'),
+    ('cctv', 'CCTV'),
+    ('security_guard', 'Security Guard'),
+    ('pet_allowed', 'Pets Allowed'),
+    ('laundry', 'Laundry'),
+]
+
+
 def listing_detail(request, pk):
     listing = get_object_or_404(
         Listing.objects.prefetch_related('images'),
@@ -110,10 +126,28 @@ def listing_detail(request, pk):
         is_favorited = Favorite.objects.filter(tenant=request.user, listing=listing).exists()
         phone_revealed = pk in request.session.get('revealed_phones', [])
 
+    # Facilities chips (a listing may not have a facilities record yet)
+    facility = getattr(listing, 'facility', None)
+    facility_chips = []
+    if facility:
+        if facility.furnished_status in ('furnished', 'semi'):
+            facility_chips.append(facility.get_furnished_status_display())
+        facility_chips += [label for field, label in FACILITY_LABELS if getattr(facility, field)]
+
+    # Trust badges come from documents the admin has approved
+    approved_docs = set(
+        listing.documents.filter(status='approved').values_list('doc_type', flat=True)
+    )
+    owner_verified = {'citizenship_front', 'citizenship_back', 'selfie'} <= approved_docs
+    property_verified = 'lalpurja' in approved_docs
+
     return render(request, 'core/listing_detail.html', {
         'listing': listing,
         'is_favorited': is_favorited,
         'phone_revealed': phone_revealed,
+        'facility_chips': facility_chips,
+        'owner_verified': owner_verified,
+        'property_verified': property_verified,
     })
 
 @login_required
@@ -525,6 +559,10 @@ def admin_approve_listing(request, listing_id):
     listing.status = 'approved'
     listing.rejection_reason = ''
     listing.save(update_fields=['status', 'rejection_reason'])
+    listing.status = 'approved'
+    listing.rejection_reason = ''
+    listing.save(update_fields=['status', 'rejection_reason'])
+    listing.documents.update(status='approved')
     messages.success(request, f'"{listing.title}" has been approved.')
     return redirect(request.POST.get('next') or 'core:dashboard')
 
